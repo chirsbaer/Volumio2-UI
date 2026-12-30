@@ -1,0 +1,13 @@
+services:
+  ui:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "3000:3000"
+      - "3001:3001"
+    environment:
+      - VOLUMIO_HOST=${VOLUMIO_HOST:-}
+    volumes:
+      - ../src:/app/src
+    restart: unless-stopped
